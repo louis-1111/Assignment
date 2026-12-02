@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // console.log("Advanced array");
+        // //get name from object
+
+        // let users=[{name:"a"},{name:"b"}];
+        // let names=users.map(user => user.name);
+        // console.log(names);
+
+        // console.log("filter");
+
+        // let num=[1,2,3,4,5];
+        // let even=num.filter(n => n%2===0);
+        // console.log(even);
+
+        // console.log("find");
+        // let nums=[1,2,3,4,5];
+        // let  odd=nums.find(n => n%2!==0);
+        // console.log(odd);
+        
+        // console.log("splice");
+
+        // let ar=[1,2,3,4,5];
+        // console.log(ar.splice(2,1,6));
+        // console.log(ar);
+
+        // let num1=[5,1,15];
+        // let gr=num1.filter(n=>n<10);
+        // console.log(gr);
+
+        // let candiate=[{user1:"A"},{user2:"B"}];
+
+
+        console.log("--------Task-1. Insert multiple elements using `splice()`-----------")
+        let a =[1,2,3,4,5]
+        console.log(a.splice(1,1,'a','b'))
+        console.log(a);
+        console.log("--------Task-2. Remove the last two elements using `splice()`--------------")
+        console.log(a.splice(4,5));
+        console.log(a);
+        console.log("---------Task-3. Extract the last four elements using `slice()`.---------------------------------")
+        console.log(a.splice(0,4));
+        console.log(a);
+        console.log("----------Task-4. Convert all strings to lowercase using `map()`.----------------------")
+        let str="javascript "
+        console.log(str.toUpperCase());
+        console.log("----------Task-5. Add 100 to every number using `map()`.-------------")
+        let num=[11,20,31,40,51];
+        let sum=num.map(n=>n+100);
+        console.log(sum);
+        console.log("------------Task-6. Filter all odd numbers.-------------------------")
+        num;
+        let odd=num.filter(n1=>n1%2!=0)
+        console.log(odd)
+        console.log("-------------Task-7. Filter names starting with A-----------------------")
+        let name=["Aasif","klause","Arun","Hachin"]
+        let fil=name.filter(n2=>n2[0]==="A");
+        console.log(fil);
+        console.log("---------------Task-8. Find the first negative number.-------------------------")
+        let num2=[12,-21,25,-35]
+        let neg=num2.find(n4=>n4<0);
+        console.log(neg);
+        console.log("----------------Task-9. Find the first string with more than five characters.-----------------")
+        let fst=name.find(n5=>n5.length>5);
+        console.log(fst);
+        console.log("----------------Task-10.Calculate the average using `reduce()`-------------------")
+        let num3=[12,21,13,31];
+        let avg=num3.reduce((tot,n6)=>tot+n6,0 );
+        console.log(avg);
+        console.log("----------------Task-11. Count total characters in an array of strings using `reduce()`------------------")
+        let count=name.reduce((a2,c1)=>a2.length+0)
+        console.log(count)
+        console.log("-----------------Task-12. Find the minimum value using `reduce()`.---------------------")
+        let minnum=num3.reduce((a1,b1)=>a1<b1 ? a1:b1);
+        console.log(minnum);
+        console.log("------------------Task-13. Use `map()` to calculate 18% GST for product prices---------------------")
+        const prices=[100,200,300,400,500];
+        const gstamt=prices.map(price=>price*0.18);
+        console.log(gstamt);
+        console.log("-------------------Task-14.Filter students who scored above 75 marks.----------------------")
+        let stdmark=[65,80,75,82];
+        const std=stdmark.filter(mark=>mark>75);
+        console.log(std);
+        console.log("--------------------Task-15. Find the first employee whose salary is above ₹50,000.---------------")
+        let empsal=[55000,45000,70000,72000];
+        const salery=empsal.find(sal=>sal>50000);
+        console.log(salery);
+        console.log("---------------------Task-16. Remove the middle element using `splice()`.--------------------------")
+        const elemnt=[200,250,320,252,159]
+        const mdleindex=Math.floor(elemnt.length/2);
+        const Remove=elemnt.splice(mdleindex,1);
+        console.log(Remove);
+        console.log(mdleindex);
+        console.log("----------------------Task-17. Replace two elements using `splice()`.----------------------")
+        console.log(empsal.splice(2,1,63000));
+        console.log(empsal.splice(1,1,57000));
+        console.log(empsal);
+        console.log("---------------------Task-18. Copy part of an array using `slice()`.-----------------------------")
+        const part =elemnt.slice(1,4);
+        console.log(part);
+        console.log(elemnt);
+        console.log("----------------------Task-19. Use `map()` to create an array of cubes.---------")
+        const cube=elemnt.map(number=>number*number*number)
+        console.log(cube);
+        console.log("-----------------------Task-20. Combine `filter()` and `map()` to double only even numbers--------------")
+        const numbers=[10,11,12,13,14,15]
+        let evn=numbers.filter(od1=>od1 %2===0).map(nums=>nums*2);
+        console.log(evn);
+
+        console.log("------------------------Destructing Tasks-------------------")
+        const array=[10,20,30,40,50];
+        const[firstnum,seconum]=array;
+        console.log(firstnum);
+        console.log(seconum);
+        console.log("--------------------------Task-2. Create an array of colors and use the rest operator to store the remaining colors in another array.------------------")
+       const colors=["Red","Green","Blue","Yellow","Black","White"]
+       const [primarycolor,...remainingcolor]=colors ;
+       console.log(primarycolor);
+       console.log(remainingcolor);
+       console.log("------------------------Task-3. Create an object with properties `name`, `age`, and `city`. Use object destructuring to extract all values------------------------------")
+       const person={ person_name:"joe",age:25,city:"chennai"};
+       const {person_name,age,city}=person;
+       console.log(person_name);
+       console.log(age);
+       console.log(city);
+       console.log("--------------Task-4. Create an object containing student details and rename the `name` property to `studentName` using destructuring.----------------------------------------")
+       const studnt={std_name:"filian",std_age:20,course:"Computer sciemce"}
+       const {std_name:student_name,std_age,course}=studnt;
+       console.log(student_name)
+       console.log(std_age);
+       console.log(course);
+       console.log("----------------Task-5. Create a function that accepts any number of arguments and returns their sum using the rest operator.-----------------------------------------")
+       function sumall(...numb){
+        return numb.reduce((total,current)=>total +current,0);
+
+       }
+       console.log(sumall(10,30,20));
+       console.log(sumall(5,10,15,20));
+       console.log(sumall());
+       console.log("-------------------Task-6. Create a function that accepts a name as the first argument and stores all remaining arguments in an array using the rest operator.--------------------------------------")
+       function details(pers_name,...abt_details){
+        console.log(pers_name);
+        console.log(abt_details);
+
+       }
+       details("Tharun",22,"chennai");
+       console.log("--------------------Task-7. Create an array with six numbers. Use destructuring with the rest operator to store the first element in one variable and the remaining elements in another array.-------------------------------")
+       const arr1=[11,12,13,14,15,6];
+       const [first_num,...remain_num]=arr1;
+       console.log(first_num);
+       console.log(remain_num);
+
+
+
+
+
+
+
+
+
+    
+        
+
+        
+
+
+        
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
