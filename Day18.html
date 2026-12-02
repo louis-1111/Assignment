@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <h3>------Tas-1------</h3>
+    <h1 id="heading">Welcome to DOM Manipulation</h1>
+  <button id="updateBtn">Click to Change Text</button>
+
+  <script>
+    const headingEl = document.getElementById("heading");
+    const buttonEl = document.getElementById("updateBtn");
+
+    buttonEl.addEventListener("click", function () {
+      headingEl.textContent = "Heading text changed using getElementById()!";
+    });
+  </script>
+  
+
+  <h3>-----------Task-2---------------</h3>
+  <p id="infoPara" style="font-size: 16px;">Click the button to change my color and size.</p>
+  <button id="styleBtn">Style Paragraph</button>
+
+  <script>
+    const para = document.getElementById("infoPara");
+    const styleBtn = document.getElementById("styleBtn");
+
+    styleBtn.addEventListener("click", function () {
+      para.style.color = "blue";
+      para.style.fontSize = "24px";
+    });
+  </script>
+
+  <h3>--------------Task-3----------------------</h3>
+  <p>para:1 Dom</p>
+  <p>para-2 get element by id</p>
+  <p>para-3 loop helps to update multiple element</p>
+  <p>para-4 every para should turn grn</p>
+  <script>
+    const allpara=document.getElementsByTagName("p");
+    for(let i=0; i<allpara.length;i++){
+        allpara[i].style.color="green";
+    }
+  </script>
+
+  <h3>----------------Task-4---------------</h3>
+  <ul id="itemList">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+    <li>Java</li>
+    <li>SQL</li>
+  </ul>
+  <p id ="countdisplay"></p>
+  <script>
+    const listitem=document.getElementsByTagName("li");
+    const countdisplay=document.getElementById("countdisplay");
+    countdisplay.textContent=listitem.length;
+  </script>
+
+  <h3>------------------Task-5-----------------</h3>
+  <p class="highlightpara"> first para</p>
+  <p class="highlightpara"> second para</p>
+  <p class="highlightpara"> third para</p>
+
+  <script>
+    const paras=document.getElementsByClassName("highlightpara");
+     for( let i1=0;i1<paras.length;i1++){
+        paras[i1].style.backgroundColor = "lightblue";
+
+
+     }
+
+  </script>
+     <h3>------------------Task-6-----------------</h3>
+     <button class="action-btn">Button 1</button>
+     <button class="action-btn">Button 2</button>
+     <button class="action-btn">Button 3</button>
+     <button class="action-btn">Button 4</button>
+     <br /><br />
+     <button id="disableAllBtn">Disable All Buttons Above</button>
+     <script>
+     const targetButtons = document.getElementsByClassName("action-btn");
+     const triggerBtn = document.getElementById("disableAllBtn");
+     triggerBtn.addEventListener("click", function () {
+        for (let i = 0; i < targetButtons.length; i++) {
+            targetButtons[i].disabled = true;
+        }
+        });        
+        </script>
+
+        <h3>------------------Task-7-----------------</h3>
+        <h2 id="titleHeading">Initial Heading Text</h2>
+        <button id="changeTextBtn">Update Heading</button>
+        <script>
+        const heading = document.querySelector("#titleHeading")
+        const btn = document.querySelector("#changeTextBtn")
+        btn.addEventListener("click", function () {
+            heading.textContent = "Updated Heading Using querySelector()!";
+            });
+            </script>
+
+            <h3>------------------Task-8-----------------</h3>
+            <p class="styled-item">Element 1: querySelectorAll() selects all matches.</p>
+            <p class="styled-item">Element 2: Returns a static NodeList.</p>
+            <p class="styled-item">Element 3: Supports .forEach() or a standard for loop.</p>
+            <p class="styled-item">Element 4: Changing text color.</p>
+            <p class="styled-item">Element 5: Changing font style to italic.</p>
+            <script>
+            const selectedElements = document.querySelectorAll(".styled-item");
+            
+            selectedElements.forEach(function (el) {
+                el.style.color = "crimson";
+                el.style.fontStyle = "italic";
+                });
+                </script>
+
+
+    
+        </body>
+        </html>
