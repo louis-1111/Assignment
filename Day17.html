@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        console.log("-------------Task-Task 1: Create a Person Class Create a Person class with: Properties: name, age Method: greet() → logs a greeting message Example output: Hi, my name is Alex and I am 25 years old.---------------------")
+        class person{
+            constructor(name,age){
+                this.name=name;
+                this.age=age;
+
+            }
+            greet(){
+                console.log(`Hi my name is ${this.name} and Iam ${this.age} years old`);
+
+            }
+        }
+            const person1=new person("Alex",25);
+            person1.greet();
+
+            console.log(`---------------Task-Task 2: Student Grade System Create a Student class with: Properties: name, marks Method: getGrade() that returns: "A" if marks ≥ 90 "B" if marks ≥ 75 "C" if marks ≥ 50"Fail" otherwise create at least2 student objects and display their grades.----------------------------`)
+            class student{
+                constructor(std_name,marks){
+                    this.std_name = std_name;
+                    this.marks=marks;
+                }
+                grade(){
+                    if (this.marks >=90){
+                        return "A";
+                    }
+                    else if (this.marks >=75){
+                        return "B";
+                    }
+                    else if(this.marks >=50){
+                        return "C";
+
+                    }
+                    else{
+                        return "Fail";
+                    }
+                }
+            }
+            const student1=new student("Felix",80);
+            const student2=new student("zenron",95);
+            const student3=new student("dumb",45);
+            console.log(student1.grade());
+            console.log(student2.grade());
+            console.log(student3.grade());
+
+            console.log("-------------Task-Task 3: Bank Account Create a BankAccount class with: Properties: accountHolder, balance Methods: deposit(amount) withdraw(amount) (prevent withdrawal if balance is insufficient) checkBalance() Simulate at least one deposit and one withdrawal.---------------------------------")
+            
+           class BankAccount {
+           constructor(accountHolder, balance = 0) {
+            this.accountHolder = accountHolder;
+            this.balance = balance;
+        }
+        deposit(amount) {
+            if (amount <= 0) {
+                console.log("Deposit amount must be greater than zero.");
+                return;
+            }
+            this.balance += amount;
+            console.log(`Deposited ₹${amount} for ${this.accountHolder}. Current balance: ₹${this.balance}`);
+        }
+        withdraw(amount) {
+            if (amount <= 0) {
+                console.log("Withdrawal amount must be greater than zero.");
+                return;
+            }
+            if (amount > this.balance) {
+                console.log(`Insufficient balance for ${this.accountHolder}. Available balance: ₹${this.balance}`);
+                return;
+            }
+            this.balance -= amount;
+            console.log(`Withdrew ₹${amount} from ${this.accountHolder}. Remaining balance: ₹${this.balance}`);
+        }
+        checkBalance() {
+            console.log(`${this.accountHolder}'s balance: ₹${this.balance}`);
+            return this.balance;
+        }
+    }
+    const account1 = new BankAccount("Karthik", 5000);
+    account1.checkBalance(); 
+    account1.deposit(2500);  
+    account1.withdraw(3000); 
+    account1.withdraw(9000); 
+    account1.checkBalance(); 
+
+
+    console.log("------------------Task-Task 4: Employee → Manager Create a base class Employee with: Properties: name, salary Method: getDetails() Create a subclass Manager that: Adds property: department Overrides getDetails() to include department info Uses super to call the parent method------------------------")
+
+    class employee{
+        constructor(emp_name,salary){
+            this.emp_name=emp_name;
+            this.salary=salary;
+
+        }
+        getdetails(){
+            return `Employee: ${this.emp_name}, Salary: ₹${this.salary}`;
+        }
+    }
+
+    class manager extends employee{
+        constructor (emp_name,salary,department){
+            super(emp_name,salary);
+            this.department=department;
+            
+        }
+        getdetails() {
+              return `${super.getdetails()}, department: ${this.department}`; 
+             }
+    }
+    const emp= new employee("Arun",40000);
+    const mgr=new manager("herlin",75000,"Engineering");
+    console.log(emp.getdetails());
+    console.log(mgr.getdetails());
+
+    console.log(`-------------------Task-Task 5: Shape → Rectangle Create a base class Shape with: Method: getArea() (returns 0) Create a subclass Rectangle with Properties: length, width Overrides getArea() to calculate rectangle area Create objects of both classes and call getArea().----------------------------------------`)
+    class shape{
+        getarea(){
+            return 0;
+        }
+
+    }
+    class rectangle extends shape{
+        constructor(length,width){
+            super();
+            this.length=length;
+            this.width=width;
+    }
+    getarea(){
+        return this.length*this.width;
+    }
+}
+    const genshape=new shape();
+    const rect= new  rectangle(10,5);
+
+    console.log(genshape.getarea());
+    console.log(rect.getarea());
+
+    console.log("-----------------Task-Task 6: Vehicle → ElectricCar Create a base class Vehicle with: Properties: brand, speed Method: accelerate(value) Create a subclass ElectricCar that: Adds property: batteryLevel Adds method: chargeBattery( Inherits accelerate() without modification------------------------")
+    class vehicle{
+        constructor(brand,speed=0){
+            this.brand=brand;
+            this.speed=speed;
+        }
+        accelerate(value){
+            this.speed +=value;
+            console.log(`${this.brand} accelerated to ${this.speed}km/h`);
+
+        }
+        
+    }
+    class ElectricCar extends vehicle{
+
+        constructor(brand,speed,batterylevel=100){
+            super(brand,speed);
+            this.batterylevel=batterylevel;
+        }
+        chargebattery(){
+            this.batterylevel=100;
+            console.log(`${this.brand}  battery changed to ${this.batterylevel}%`)
+
+        }
+    }
+    const car =new vehicle("Shift",40);
+    car.accelerate(20);
+
+    const ev= new ElectricCar("Nexon",35,60);
+    ev.accelerate(25);
+    ev.chargebattery();
+
+    console.log("---------------------Day 17 - Task 7: User → Admin--------------------------");
+    class User {
+        constructor(username) {
+            this.username = username;
+        }
+        login() {
+            console.log(`${this.username} logged in as a standard user.`);
+        }
+    }
+    
+    class Admin extends User {
+        constructor(username) {
+            super(username);
+            }
+            login() {
+                console.log(`Admin ${this.username} logged in with full access control.`);
+            }
+            
+            deleteUser(targetUsername) {
+                console.log(`Admin ${this.username} deleted user account: ${targetUsername}`);
+            }
+        }
+        
+        const regularUser = new User("karthik_dev");
+        regularUser.login(); 
+        const adminUser = new Admin("root_admin");
+        adminUser.login();               
+        adminUser.deleteUser("guest_01"); 
+
+    </script>
+            
+</head>
+<body>
+    
+</body>
+</html>
