@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        console.log("--------------Task-1-------------------------")
+        async function getdelaymsg() {
+            await new Promise((resolve)=>setTimeout(resolve,2000));
+            return "message received";
+            
+        }
+        async function task1() {
+            const result=await getdelaymsg();
+            console.log(result);
+            
+        }
+        task1();
+
+        console.log("--------------Task-2-----------------")
+
+        async function getuser() {
+            await new Promise((resolve)=> setTimeout(resolve,3000));
+            return{
+                id:1,name:"Rasvik",email:"rasvik@emial.com"
+            };
+            
+        }
+
+        async function displayuser() {
+            const user=await getuser();
+            console.log(`user name:${user.name}`);
+            console.log(user.email);
+            
+        }
+        displayuser();
+        console.log("-------------Task-3--------------------------");
+        async function loginuser(islogin) {
+            if(islogin){
+                return "login successful";
+            }
+            throw new Error("Invalid Credintials")
+            
+        }
+        async function handlelogine() {
+            try{
+
+                const succssmsg=await loginuser(true);
+                console.log(succssmsg);
+                
+                const failmsg =await loginuser(false);
+                console.log(failmsg);
+            }
+
+            catch(error){
+                console.error(error.message);
+            }
+            
+        }
+        handlelogine();
+
+        console.log("--------------------Task-4----------------------")
+        async function getorder() {
+            await new Promise((resolve)=>setTimeout(resolve,3000));
+            return "order received";
+            
+        }
+        async function processorder() {
+            await new Promise((resolve)=>setTimeout(resolve,2000));
+            return "order processed";
+            
+        }
+
+        async function deliverorder() {
+            await new Promise((resolve)=>setTimeout(resolve,2000));
+            return "order delivered";
+            
+        }
+
+        async function runorder() {
+            const step1=await getorder();
+            console.log(step1);
+
+            const step2=await processorder();
+            console.log(step2);
+            
+            const step3=await deliverorder();
+            console.log(step3);
+
+
+            
+        }
+        runorder();
+
+        console.log("-----------------Task-5--------------------")
+        async function fetchproducts() {
+            await new Promise((resolve)=>setTimeout(resolve,2000));
+            return["laptop","mobile","Tablet"];
+            
+        }
+        async function loadproduct() {
+            console.log("loading product");
+            const product=await fetchproducts();
+            console.log(product);
+            
+        }
+        loadproduct();
+    </script>
+
+    
+
+    
+    
+</head>
+<body>
+
+    
+</body>
+</html>
