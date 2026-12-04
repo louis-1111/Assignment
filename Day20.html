@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        console.log("SetTimeout task")
+        console.log("---------------Task-1--------------------");
+        async function helloworld() {
+            await new Promise((resolve)=>setTimeout(resolve,3000));
+            return "Hello world";
+            
+        }
+        async function hello() {
+            const result=await helloworld();
+            console.log(result);
+
+            
+        }
+        hello();
+
+        console.log("-----------------Task-2-------------------------")
+        setTimeout(()=> console.log(5),1000);
+        setTimeout(()=>console.log(4),2000);
+        setTimeout(()=>console.log(3),3000);
+        setTimeout(()=>console.log(2),4000);
+        setTimeout(()=>{
+            console.log(1);
+        },5000);
+
+        console.log("------------------Task-3-----------------")
+        function logs(){
+            console.log("Loading")
+        
+        setTimeout(()=>console.log("Loaded"),2000);
+        }
+        logs();
+
+        console.log("--------------------Task-4----------------")
+        for(let i=0;i<=5;i++){
+            setTimeout (function(){
+                console.log(i);
+            } ,1000);
+        }
+
+        console.log("-------------------Task-5--------------------");
+        const time=setTimeout(function(){
+            console.log("something")
+
+        },3000);
+        clearTimeout(time);
+        console.log("Timeout cancelled before executes");
+
+        console.log("--------------------setinterval task------------------")
+        console.log("---------------------Task-1---------------------------")
+        setInterval(function(){
+            console.log("Hello");
+        },1000);
+
+        console.log("----------------------Task-2-------------------------------")
+        setInterval(function(){
+            const clock= new Date().toLocaleTimeString();
+            console.log(clock);
+        },1000);
+
+        console.log("----------------Task-3-----------------")
+        let count =1;
+        const num=setInterval(function(){
+            console.log(count);
+
+            if(count===5){
+                clearInterval(num);
+            }
+            count++;
+            
+        },1000);
+
+        console.log("-------------------Task-4----------------------")
+        let counter=0;
+        const num1=setInterval(function(){
+            console.log(counter);
+            if(count===10){
+                clearInterval(num1);
+
+            }
+        },1000);
+
+        console.log("--------------------Task-5------------------------")
+        let number =0;
+        const intervalid=setInterval(function(){
+            number++;
+            console.log("Interval running " , number);
+        },1000);
+
+        setTimeout(function(){
+            clearInterval(intervalid);
+            console.log("interval stopped")
+        },5000);
+
+        console.log("-----------------------callback function------------------------")
+        console.log("------------------------Task-1-------------------------")
+        function calculate(num1,num2,callback){
+            return callback(num1,num2);
+
+        }
+        function add(num1,num2){
+            return num1+num2;
+        }
+        const sum=calculate(10,5,add);
+        console.log(sum);
+
+        console.log("--------------------------Task-2--------------------------")
+        function greetuser(name,callback1){
+            callback1(name);
+
+        }
+        function welcome(username){
+            console.log("Welcome " + username );
+        }
+        greetuser("guru",welcome);
+
+        console.log("-----------------------Task-3-------------------");
+        function processarray(arr,callback2){
+            const result=[]
+
+            for(let i=0;i<arr.length;i++){
+                result.push(callback2(arr[i]));
+            }
+            return  result;
+
+        }
+        function double(num){
+            return num*2;
+        }
+        const number1=[1,2,3,4,5];
+        const doublearray=processarray(number1,double);
+        console.log(number1)
+        console.log(doublearray);
+
+        console.log("-----------------Task--4--------------------")
+        function findnum(arr1,callback3){
+            for(let i1=0;i1<arr1.length;i1++)
+        {
+            if(callback3(arr1[i1])){
+                return arr1[i1];
+            }
+        }
+        return undefined;
+        }
+        function iseven(num){
+            return num %2 ===0;
+        }
+        const number2=[7,10,13,16,9];
+        const firsteven=findnum(number2,iseven);
+        console.log("array",number2);
+        console.log("first even num", firsteven);
+
+        
+
+
+
+
+
+
+
+        
+        
+    </script>
+
+
+</head>
+<body>
+    
+</body>
+</html>
